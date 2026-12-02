@@ -1,0 +1,18 @@
+[Unit]
+Description=VM web dashboard gateway
+After=network.target
+
+[Service]
+ExecStart=/opt/vmdash/vmdash
+Environment=VMDASH_CONFIG=/etc/vmdash/config.toml
+WorkingDirectory=/opt/vmdash
+# Runs as root because it starts shells for different OS users (root and a normal user).
+User=root
+Restart=on-failure
+NoNewPrivileges=false
+PrivateTmp=true
+ProtectHome=false
+ReadWritePaths=/var/log/vmdash
+
+[Install]
+WantedBy=multi-user.target

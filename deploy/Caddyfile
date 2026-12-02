@@ -1,0 +1,7 @@
+# Automatic HTTPS. Replace the domain. Caddy sets X-Forwarded-For; set trust_proxy = true in config.toml.
+dash.example.com {
+	reverse_proxy 127.0.0.1:8080
+	# Optional: only allow your own IPs (strongly recommended)
+	# @blocked not remote_ip 203.0.113.10
+	# respond @blocked 403
+}

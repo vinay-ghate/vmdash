@@ -1,0 +1,16 @@
+listen = "127.0.0.1:8080"          # keep on localhost; the TLS proxy faces the internet
+web_dir = "/opt/vmdash/web"
+secure_cookie = true               # requires https
+trust_proxy = true                 # only when behind Caddy/nginx on the same host
+allowed_origins = ["https://dash.example.com"]
+audit_log = "/var/log/vmdash/audit.log"
+max_terminals = 8
+idle_timeout_secs = 1800           # 30 min idle logs you out
+max_session_secs = 43200           # 12 h hard limit
+
+# Generate each block with:  sudo ./vmdash adduser <name> <os_user>
+# [[users]]
+# name = "admin"
+# run_as = "root"
+# password_hash = "..."
+# totp_secret = "..."

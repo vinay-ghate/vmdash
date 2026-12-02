@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VM Dashboard</title>
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="login" hidden>
+  <form id="login-form" autocomplete="on">
+    <h1>VM Dashboard</h1>
+    <label>User <input name="user" autocomplete="username" required maxlength="64"></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+    <label>Authenticator code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required maxlength="6"></label>
+    <button type="submit">Sign in</button>
+    <p id="login-err" role="alert"></p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <nav id="tabs"></nav>
+    <button id="new-term" title="New terminal">+ Terminal</button>
+    <span id="who"></span>
+    <button id="logout">Log out</button>
+  </header>
+  <div id="banner" hidden>Disconnected. <button id="reconnect">Reconnect</button></div>
+  <section id="overview"></section>
+  <section id="terms"></section>
+</div>
+
+<script src="vendor/xterm.js"></script>
+<script src="vendor/addon-fit.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+:root { color-scheme: dark; --bg:#0f1115; --panel:#171a21; --line:#2a2f3a; --fg:#d7dae0; --dim:#8b93a3; --acc:#4da3ff; --bad:#ff6b6b; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); font: 14px system-ui, sans-serif; }
+[hidden] { display: none !important; }
+button { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+button:hover { border-color: var(--acc); }
+input { width: 100%; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin-top: 4px; }
+#login { display: grid; place-items: center; height: 100%; }
+#login-form { width: 320px; background: var(--panel); border: 1px solid var(--line); padding: 24px; border-radius: 10px; display: grid; gap: 12px; }
+#login-form h1 { margin: 0 0 4px; font-size: 18px; }
+#login-err { color: var(--bad); margin: 0; min-height: 1.2em; }
+#app { display: flex; flex-direction: column; height: 100%; }
+header { display: flex; gap: 8px; align-items: center; padding: 6px 8px; background: var(--panel); border-bottom: 1px solid var(--line); }
+#tabs { display: flex; gap: 4px; flex: 1; overflow-x: auto; }
+.tab { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.tab.active { border-color: var(--acc); }
+.tab .x { color: var(--dim); }
+.tab .x:hover { color: var(--bad); }
+#who { color: var(--dim); }
+#banner { background: #4a2020; padding: 6px 12px; }
+#overview, #terms { flex: 1; min-height: 0; position: relative; }
+#overview { padding: 16px; overflow: auto; }
+.term { position: absolute; inset: 0; padding: 4px; display: none; }
+.term.active { display: block; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.card h3 { margin: 0 0 8px; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: .05em; }
+.big { font-size: 22px; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--acc); }
+.dim { color: var(--dim); }
