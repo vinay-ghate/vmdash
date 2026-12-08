@@ -15,6 +15,8 @@ Browser (xterm.js + WASM codec) --WSS--> Caddy (TLS) --> vmdash (127.0.0.1:8080)
 5. Put the blocks in `/etc/vmdash/config.toml` (see `deploy/config.example.toml`), `chmod 600` it.
 6. Install `deploy/vmdash.service` and `deploy/Caddyfile`, then `systemctl enable --now vmdash`.
 
+A longer walkthrough (domain, firewall, Caddy, troubleshooting) is in [docs/SETUP-UBUNTU.md](docs/SETUP-UBUNTU.md).
+
 ## Security model
 - Login needs password (argon2id) and a TOTP code; each code works once. Unknown users cost the same time as wrong passwords.
 - Lockout: 5 failures per IP or 10 per user = 5 minutes. Sessions: random 256-bit token in an `HttpOnly; Secure; SameSite=Strict; __Host-` cookie, 30 min idle / 12 h max. Logout or expiry also closes open terminals.
